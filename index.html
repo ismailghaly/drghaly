@@ -121,11 +121,127 @@
   @media (max-width:899px) { .hero img { height:66%; object-position:50% 15%; } .hero::after { background:linear-gradient(to top, var(--ink) 38%, rgba(10,20,36,.7) 46%, rgba(10,20,36,.15) 66%, rgba(10,20,36,.35) 100%); } }
   @media (min-width:900px) { .hero img { object-position:50% 30%; } .hero::after { background:linear-gradient(to right, var(--ink) 22%, rgba(10,20,36,.75) 42%, rgba(10,20,36,.15) 70%, rgba(10,20,36,.25)), linear-gradient(to top, var(--ink) 2%, transparent 30%); } }
   @media (max-width:560px) { .about-row { grid-template-columns:1fr; gap:4px; } section { padding:56px 0; } .links { gap:18px; } }
+
+  /* ===== refined motion layer ===== */
+  :root { --gold:#C9A961; --ease:cubic-bezier(.22,.61,.36,1); }
+  nav { position:fixed; transition:background .5s var(--ease), border-color .5s; border-bottom:1px solid transparent; }
+  nav.solid { background:rgba(10,20,36,.94); border-bottom-color:rgba(201,169,97,.25); }
+  nav .wrap { transition:height .5s var(--ease); }
+  nav.solid .wrap { height:64px; }
+  .links a { border-bottom:none; position:relative; }
+  .links a::after { content:""; position:absolute; left:0; right:0; bottom:0; height:1px; background:var(--gold); transform:scaleX(0); transform-origin:left; transition:transform .5s var(--ease); }
+  .links a:hover::after { transform:scaleX(1); }
+
+  .hero img { transform:scale(1.06); animation:settle 2.8s var(--ease) forwards; }
+  @keyframes settle { to { transform:scale(1); } }
+  .hero .eyebrow { display:flex; align-items:center; gap:14px; color:#E6D3A3; }
+  .hero .wrap { display:flex; flex-direction:column; align-items:flex-start; }
+  .hero .eyebrow::before { content:""; height:1px; width:0; background:var(--gold); animation:rule 1.4s var(--ease) .4s forwards; }
+  @keyframes rule { to { width:40px; } }
+  .hero h1 .ln { display:block; overflow:hidden; padding-bottom:.08em; }
+  .hero h1 .ln > span { display:block; transform:translateY(105%); animation:up 1.2s var(--ease) forwards; }
+  .hero h1 .ln:nth-child(2) > span { animation-delay:.15s; }
+  @keyframes up { to { transform:none; } }
+  .hero .fade { opacity:0; animation:fade 1.2s var(--ease) forwards; }
+  @keyframes fade { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+  .hero h1 em { color:#E6D3A3; }
+  .cue { position:absolute; z-index:3; left:50%; bottom:0; width:1px; height:56px; background:rgba(255,255,255,.18); overflow:hidden; }
+  .cue::after { content:""; position:absolute; left:0; top:-40%; width:1px; height:40%; background:var(--gold); animation:drop 2.6s var(--ease) infinite; }
+  @keyframes drop { to { top:100%; } }
+
+  .creds { background:var(--ink); color:#C9D3E0; border-top:1px solid rgba(201,169,97,.22); }
+  .creds .wrap { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
+  .creds div > div { padding:22px 0; font-size:14px; line-height:1.4; }
+  .creds b { display:block; font-family:'Fraunces',serif; font-weight:400; font-size:20px; color:#fff; margin-bottom:2px; font-variation-settings:'WONK' 0; }
+
+  .reveal { opacity:0; transform:translateY(18px); transition:opacity 1.1s var(--ease), transform 1.1s var(--ease); }
+  .reveal.in { opacity:1; transform:none; }
+  .label { display:flex; align-items:center; gap:14px; }
+  .label::after { content:""; height:1px; width:0; background:var(--gold); transition:width 1.4s var(--ease) .25s; }
+  .label.in::after { width:64px; }
+
+  .card, .lesson { transition:transform .6s var(--ease), box-shadow .6s var(--ease); }
+  .card:hover, .lesson:hover { transform:translateY(-4px); box-shadow:0 24px 48px -28px rgba(10,20,36,.6); }
+  .card { border:1px solid rgba(201,169,97,.18); }
+  .card .code, .lesson .code { color:var(--gold); }
+  .card h3 em, .lesson h3 em { color:#E6D3A3; }
+  .tile { transition:border-color .5s, background .5s; }
+  .card:hover .tile { border-color:var(--gold); }
+  .card:hover .tile.f { background:var(--gold); border-color:var(--gold); color:var(--ink); }
+  .thumb { overflow:hidden; }
+  .thumb::before { content:""; position:absolute; inset:0; background:radial-gradient(60% 70% at 70% 80%, rgba(201,169,97,.14), transparent 70%); transition:opacity .8s; opacity:0; }
+  .lesson:hover .thumb::before { opacity:1; }
+  .play { transition:transform .6s var(--ease); }
+  .lesson:hover .play { transform:scale(1.06); }
+  .fcard { transition:border-color .5s, transform .6s var(--ease); }
+  .fcard:hover { border-color:var(--gold); transform:translateY(-3px); }
+  .fcard .go { transition:letter-spacing .5s var(--ease); }
+  .fcard:hover .go { letter-spacing:.4px; }
+  .get { position:relative; }
+  .get::before { content:""; position:absolute; top:-1px; left:0; height:1px; width:0; background:var(--gold); transition:width .9s var(--ease); }
+  .get:hover::before { width:100%; }
+  .btn { transition:background .4s, color .4s, border-color .4s, filter .4s; }
+  .btn-ghost:hover { background:#fff; color:var(--ink); filter:none; }
+
+  .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:0 32px; counter-reset:s; }
+  .step { padding:22px 0; border-top:1px solid var(--line); }
+  .step .n { font-family:'Fraunces',serif; font-size:44px; line-height:1; color:var(--gold); font-variation-settings:'WONK' 0; }
+  .step h4 { margin:12px 0 6px; font-size:18px; }
+  .step p { margin:0; color:var(--mute); font-size:15px; line-height:1.5; }
+
+  .count { margin-top:26px; display:flex; align-items:flex-end; flex-wrap:wrap; gap:0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:18px 0; }
+  .count .u { padding:0 26px; border-left:1px solid var(--line); text-align:left; }
+  .count .u:first-of-type { padding-left:0; border-left:none; }
+  .count b { display:block; font-family:'Fraunces',serif; font-weight:400; font-size:44px; line-height:1; font-variant-numeric:tabular-nums; font-variation-settings:'WONK' 0; }
+  .count i { font-style:normal; font-size:11px; font-weight:600; letter-spacing:1.6px; text-transform:uppercase; color:var(--mute); }
+  .count .lbl { flex:1 1 220px; padding-left:26px; font-size:14px; color:var(--mute); line-height:1.5; align-self:center; }
+
+  .quiz { border-top:1px solid var(--ink); border-bottom:1px solid var(--line); padding:30px 0 34px; max-width:760px; }
+  .qtop { display:flex; justify-content:space-between; font-size:12px; font-weight:600; letter-spacing:1.6px; color:var(--mute); text-transform:uppercase; }
+  .qq { font-family:'Fraunces',serif; font-weight:400; font-size:clamp(26px,4vw,36px); line-height:1.15; margin:18px 0 24px; font-variation-settings:'WONK' 0; }
+  .opts { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px; }
+  .opt { font:inherit; font-size:16px; text-align:left; background:transparent; color:var(--ink); border:1px solid var(--line); border-radius:12px; padding:15px 18px; cursor:pointer; display:flex; gap:14px; align-items:baseline; transition:border-color .4s, background .4s; }
+  .opt b { font-family:'Fraunces',serif; font-style:italic; font-weight:400; color:var(--mute); }
+  .opt:hover:not([disabled]) { border-color:var(--ink); background:#fff; }
+  .opt[disabled] { cursor:default; }
+  .opt.ok { border-color:#17803F; background:#fff; } .opt.ok b { color:#17803F; }
+  .opt.no { border-color:#B4533F; } .opt.no b { color:#B4533F; }
+  .opt.dim { opacity:.45; }
+  .why { margin:20px 0 0; font-size:15px; line-height:1.6; color:var(--mute); min-height:24px; max-width:560px; }
+  .why strong { color:var(--ink); font-weight:600; }
+  .qnav { margin-top:18px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  .qlink { font:inherit; font-weight:600; font-size:15px; background:none; border:none; padding:0 0 3px; cursor:pointer; color:var(--ink); border-bottom:1px solid var(--gold); visibility:hidden; }
+  .qdots { display:flex; gap:6px; margin-left:auto; }
+  .qdots span { width:18px; height:2px; background:var(--line); transition:background .5s; }
+  .qdots span.on { background:var(--ink); }
+  .qend { display:none; }
+  .qend .score { font-family:'Fraunces',serif; font-size:56px; line-height:1; font-variation-settings:'WONK' 0; }
+  .qend p { color:var(--mute); font-size:16px; line-height:1.6; margin:12px 0 22px; max-width:480px; }
+  .qend .row { display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+
+  .contact { position:relative; overflow:hidden; border:1px solid rgba(201,169,97,.22); }
+  .contact::before { content:""; position:absolute; right:-120px; top:-120px; width:360px; height:360px; border:1px solid rgba(201,169,97,.2); border-radius:50%; }
+  .contact::after { content:""; position:absolute; right:-60px; top:-60px; width:240px; height:240px; border:1px solid rgba(201,169,97,.14); border-radius:50%; }
+  .contact > * { position:relative; z-index:1; }
+  .contact .label { color:var(--gold) !important; }
+
+  .wa-float { position:fixed; right:20px; bottom:20px; z-index:40; display:flex; align-items:center; gap:10px; height:48px; padding:0 18px 0 14px; border-radius:30px; background:var(--ink); color:#fff; text-decoration:none; font-size:14px; font-weight:600; border:1px solid rgba(201,169,97,.4); box-shadow:0 12px 30px -12px rgba(0,0,0,.45); opacity:0; transform:translateY(12px); pointer-events:none; transition:opacity .6s var(--ease), transform .6s var(--ease); }
+  .wa-float.show { opacity:1; transform:none; pointer-events:auto; }
+  .wa-float i { width:8px; height:8px; border-radius:50%; background:#25D366; }
+  footer .wrap { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; border-top:1px solid var(--line); padding-top:22px; }
+
+  @media (max-width:560px) { .count .u { padding:0 14px; } .count b { font-size:34px; } .count .lbl { padding:12px 0 0; flex-basis:100%; } .cue { display:none; } .creds .wrap { grid-template-columns:1fr 1fr; gap:0 16px; } .creds div > div { padding:14px 0; font-size:13px; } .creds b { font-size:17px; } .hero .eyebrow { order:2; letter-spacing:1.6px; font-size:11px; gap:10px; margin:-2px 0 18px; } .hero h1 { order:1; margin-top:0; } .hero .wrap > p { order:3; } .hero .ctas { order:4; } @keyframes rule { to { width:22px; } } .wa-float span { display:none; } .wa-float { padding:0 16px; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation:none !important; transition:none !important; }
+    .reveal, .hero .fade { opacity:1 !important; transform:none !important; }
+    .hero h1 .ln > span, .hero img { transform:none !important; }
+    .hero .eyebrow::before, .label::after { width:40px !important; }
+  }
 </style>
 </head>
 <body>
 
-<nav><div class="wrap">
+<nav id="nav"><div class="wrap">
   <a class="mono" href="#top" aria-label="Dr Ismail Ghaly home">G.</a>
   <div class="links"><a href="#free">Try it free</a><a href="#lessons">Lessons</a><a href="#contact">Contact</a></div>
 </div></nav>
@@ -136,15 +252,23 @@
     <img src="hero-mobile.jpg" alt="Dr Ismail Ghaly, Cambridge Chemistry tutor in Cairo" fetchpriority="high">
   </picture>
   <div class="wrap">
-    <div class="eyebrow">Cambridge Chemistry Tutor · Cairo</div>
-    <h1>Dr Ismail<br><em>Ghaly</em></h1>
-    <p>Clear, exam-focused Chemistry for IGCSE and AS Level students, in class and online.</p>
-    <div class="ctas">
+    <div class="eyebrow fade" style="animation-delay:.2s">Cambridge Chemistry Tutor · Cairo</div>
+    <h1><span class="ln"><span>Dr Ismail</span></span><span class="ln"><span><em>Ghaly</em></span></span></h1>
+    <p class="fade" style="animation-delay:.7s">Clear, exam-focused Chemistry for IGCSE and AS Level students, in class and online.</p>
+    <div class="ctas fade" style="animation-delay:.9s">
       <a class="btn btn-light" href="https://wa.me/201042737384?text=Hi%20Dr%20Ismail%2C%20I%27d%20like%20to%20register%20for%20Chemistry%20classes.">Register on WhatsApp</a>
       <a class="btn btn-ghost" href="#lessons">Watch a class</a>
     </div>
   </div>
+  <span class="cue" aria-hidden="true"></span>
 </header>
+
+<div class="creds"><div class="wrap">
+  <div><div><b>Cambridge IGCSE 0620</b>Full course, every chapter</div></div>
+  <div><div><b>AS Level 9701</b>The step up, explained properly</div></div>
+  <div><div><b>Cairo University</b>Bachelor of Pharmacy</div></div>
+  <div><div><b>In Cairo or online</b>Taught in English and Arabic</div></div>
+</div></div>
 
 <section id="about"><div class="wrap">
   <p class="label">(01) About</p>
@@ -187,6 +311,10 @@
     <div><h4>First session free</h4><p>Try a class before you pay anything.</p></div>
     <div><h4>Free mock exam, Saturday 9 January</h4><p>Online 11:00 am – 1:00 pm or in person in Cairo 6:00 – 8:00 pm, marked with written feedback.</p></div>
   </div>
+  <div class="count" id="count">
+    <div class="u"><b id="cd-d">–</b><i>Days</i></div><div class="u"><b id="cd-h">–</b><i>Hours</i></div><div class="u"><b id="cd-m">–</b><i>Minutes</i></div>
+    <div class="lbl" id="cd-lbl">until the free mock exams on Saturday 9 January. IGCSE online starts at 11:00 am Cairo time.</div>
+  </div>
   <p class="pnote">For prices and packages, message us on WhatsApp.</p>
   <a class="btn btn-wa" style="margin-top:20px" href="https://wa.me/201042737384?text=Hi%20Dr%20Ismail%2C%20I%27d%20like%20to%20book%20the%20free%20first%20session.">Book the free first session</a>
 </div></section>
@@ -205,8 +333,39 @@
   </div>
 </div></section>
 
+<section id="how" style="padding-top:0"><div class="wrap">
+  <p class="label">(05) How it works</p>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h4>Message us</h4><p>Tell us the course, the exam session and whether you prefer Cairo or online.</p></div>
+    <div class="step"><div class="n">2</div><h4>Free first session</h4><p>Attend a full class before you pay anything.</p></div>
+    <div class="step"><div class="n">3</div><h4>Join a group</h4><p>Weekly classes with notes, classified past papers and a recording of every session.</p></div>
+    <div class="step"><div class="n">4</div><h4>Track progress</h4><p>Regular marked quizzes and mock exams, with feedback parents can see.</p></div>
+  </div>
+</div></section>
+
+<section id="check" style="padding-top:0"><div class="wrap">
+  <p class="label">(06) A short self-check</p>
+  <div class="quiz" id="quiz">
+    <div id="qplay">
+      <div class="qtop"><span id="qnum"></span><span id="qtag"></span></div>
+      <h3 class="qq" id="qq"></h3>
+      <div class="opts" id="opts"></div>
+      <p class="why" id="why"></p>
+      <div class="qnav"><button class="qlink" id="qnext" type="button">Next question →</button><div class="qdots" id="qdots"></div></div>
+    </div>
+    <div class="qend" id="qend">
+      <div class="score" id="qscore"></div>
+      <p id="qmsg"></p>
+      <div class="row">
+        <a class="btn btn-wa" href="https://wa.me/201042737384?text=Hi%20Dr%20Ismail%2C%20I%27d%20like%20to%20book%20the%20free%20first%20session.">Book the free first session</a>
+        <button class="qlink" id="qagain" type="button" style="visibility:visible">Try again</button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
 <section style="padding-top:0"><div class="wrap">
-  <p class="label">(05) Every student gets</p>
+  <p class="label">(07) Every student gets</p>
   <div class="gets">
     <div class="get"><div class="n">i.</div><h4>Classified past papers</h4><p>Real Cambridge questions sorted by topic, so every chapter ends with exam practice.</p></div>
     <div class="get"><div class="n">ii.</div><h4>Chapter notes</h4><p>Clear notes for every chapter, written for the exam.</p></div>
@@ -216,7 +375,7 @@
 </div></section>
 
 <section style="padding-top:0"><div class="wrap">
-  <p class="label">(06) Follow</p>
+  <p class="label">(08) Follow</p>
   <div class="follow">
     <a class="fcard" href="https://www.instagram.com/ghaly.chemistry/" target="_blank" rel="noopener">
       <span class="num">01</span><span class="name">Instagram</span><span class="handle">@ghaly.chemistry</span><span class="desc">Exam tips, updates and announcements</span><span class="go">Follow →</span>
@@ -241,7 +400,7 @@
 
 <section id="contact" style="padding-top:0"><div class="wrap">
   <div class="contact">
-    <p class="label" style="color:var(--sky)">(07) Contact</p>
+    <p class="label" style="color:var(--sky)">(09) Contact</p>
     <h2>Let's <em>talk.</em></h2>
     <p>Questions, classes and registration for June 2027. WhatsApp is the fastest way to reach me.</p>
     <a class="btn btn-wa" href="https://wa.me/201042737384?text=Hi%20Dr%20Ismail%2C%20I%27d%20like%20to%20register%20for%20Chemistry%20classes.">
@@ -251,6 +410,75 @@
   </div>
 </div></section>
 
-<footer><div class="wrap">© 2026 Dr Ismail Ghaly · Cambridge Chemistry</div></footer>
+<footer><div class="wrap"><span>© 2026 Dr Ismail Ghaly · Cambridge Chemistry</span><span>IGCSE 0620 · AS 9701 · +20 104 273 7384</span></div></footer>
+<a class="wa-float" id="waf" href="https://wa.me/201042737384?text=Hi%20Dr%20Ismail%2C%20I%27d%20like%20to%20ask%20about%20Chemistry%20classes." target="_blank" rel="noopener" aria-label="Message on WhatsApp"><i></i><span>WhatsApp</span></a>
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, $ = id => document.getElementById(id);
+const nav = $('nav'), waf = $('waf');
+const onScroll = () => { nav.classList.toggle('solid', scrollY > 40); waf.classList.toggle('show', scrollY > innerHeight * .8); };
+addEventListener('scroll', onScroll, { passive:true }); onScroll();
+
+const els = document.querySelectorAll('section .label, .about-row, .card, .free > div, .count, .lesson, .step, .quiz, .get, .fcard, .contact');
+if (reduce || !('IntersectionObserver' in window)) els.forEach(e => e.classList.add('in'));
+else {
+  els.forEach(e => e.classList.add('reveal'));
+  const io = new IntersectionObserver(list => list.forEach(x => {
+    if (!x.isIntersecting) return;
+    const i = [].indexOf.call(x.target.parentNode.children, x.target);
+    x.target.style.transitionDelay = Math.min(i, 4) * 120 + 'ms';
+    x.target.classList.add('in'); io.unobserve(x.target);
+  }), { threshold:.15, rootMargin:'0px 0px -60px 0px' });
+  els.forEach(e => io.observe(e));
+}
+
+/* countdown: 9 Jan 2027 11:00 Cairo (UTC+2) */
+const T = Date.UTC(2027,0,9,9,0,0), END = Date.UTC(2027,0,9,18,0,0), pad = n => String(n).padStart(2,'0');
+const tick = () => {
+  const now = Date.now(), d = T - now;
+  if (now > END) { $('count').style.display = 'none'; return; }
+  if (d <= 0) { $('cd-lbl').textContent = 'The free mock exams are today. Message us on WhatsApp to join.'; ['d','h','m'].forEach(k => $('cd-'+k).textContent = '00'); return; }
+  $('cd-d').textContent = Math.floor(d / 864e5); $('cd-h').textContent = pad(Math.floor(d / 36e5) % 24); $('cd-m').textContent = pad(Math.floor(d / 6e4) % 60);
+  setTimeout(tick, 15000);
+};
+tick();
+
+/* self-check */
+const Q = [
+  { t:'IGCSE 0620', q:'What colour is copper(II) sulfate solution?', o:['Blue','Green','Colourless','Orange'], a:0, w:'Copper(II) ions, Cu²⁺, give a <strong>blue</strong> solution.' },
+  { t:'IGCSE 0620', q:'Which gas turns limewater milky?', o:['Oxygen','Hydrogen','Carbon dioxide','Chlorine'], a:2, w:'<strong>Carbon dioxide</strong> forms a white precipitate of calcium carbonate.' },
+  { t:'IGCSE 0620', q:'What is the pH of a neutral solution at 25 °C?', o:['0','7','10','14'], a:1, w:'A neutral solution has <strong>pH 7</strong>. Below 7 is acidic, above 7 is alkaline.' },
+  { t:'IGCSE 0620', q:'Which particle has a negative charge?', o:['Proton','Neutron','Electron','Nucleus'], a:2, w:'The <strong>electron</strong> has a relative charge of −1; protons are +1 and neutrons 0.' },
+  { t:'AS 9701', q:'What is the shape of a methane (CH₄) molecule?', o:['Linear','Trigonal planar','Tetrahedral','Octahedral'], a:2, w:'Four bonding pairs repel equally, so CH₄ is <strong>tetrahedral</strong>, with bond angles of 109.5°.' }
+];
+let qi = 0, score = 0;
+$('qdots').innerHTML = Q.map(() => '<span></span>').join('');
+const show = () => {
+  const x = Q[qi];
+  $('qnum').textContent = 'Question ' + (qi + 1) + ' of ' + Q.length; $('qtag').textContent = x.t; $('qq').textContent = x.q;
+  $('why').innerHTML = ''; $('qnext').style.visibility = 'hidden';
+  [...$('qdots').children].forEach((s, i) => s.classList.toggle('on', i <= qi));
+  $('opts').innerHTML = x.o.map((t, i) => '<button type="button" class="opt" data-i="' + i + '"><b>' + 'abcd'[i] + '</b>' + t + '</button>').join('');
+};
+$('opts').addEventListener('click', e => {
+  const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+  const x = Q[qi], i = +b.dataset.i, bs = [...$('opts').children];
+  bs.forEach((o, k) => { o.disabled = true; if (k !== x.a && k !== i) o.classList.add('dim'); });
+  bs[x.a].classList.add('ok');
+  if (i === x.a) { score++; $('why').innerHTML = 'Correct. ' + x.w; } else { b.classList.add('no'); $('why').innerHTML = 'Not quite. ' + x.w; }
+  $('qnext').textContent = qi < Q.length - 1 ? 'Next question →' : 'See your result →'; $('qnext').style.visibility = 'visible';
+});
+$('qnext').onclick = () => {
+  if (++qi < Q.length) return show();
+  $('qplay').style.display = 'none'; $('qend').style.display = 'block';
+  $('qscore').textContent = score + ' / ' + Q.length;
+  $('qmsg').textContent = score === Q.length ? 'Full marks. A strong foundation. The next step is exam technique, which is where our classes focus.'
+    : score >= 3 ? 'A good start, with a few gaps to close before the exam. That is exactly what our classes are for.'
+    : 'Every strong student starts somewhere. A free first session is the best way to see where to begin.';
+};
+$('qagain').onclick = () => { qi = 0; score = 0; $('qend').style.display = 'none'; $('qplay').style.display = 'block'; show(); };
+show();
+}
+</script>
 </body>
 </html>
